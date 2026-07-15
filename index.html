@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intermediate HTML, CSS, and JS Showcase</title>
+    <style>
+        /* ==========================================
+           1. RESET & BASE STYLES
+           ========================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* ==========================================
+           2. FLEXBOX NAVIGATION BAR (Requirement 3)
+           ========================================== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .navbar .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .navbar .nav-links a:hover {
+            color: #1abc9c;
+        }
+
+        /* ==========================================
+           3. CSS GRID CONTENT LAYOUT (Requirement 3)
+           ========================================== */
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Two equal columns on desktop */
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 0.5rem;
+        }
+
+        /* ==========================================
+           4. CONTACT FORM & VALIDATION STYLES (Req 1 & 2)
+           ========================================== */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, 
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #1abc9c;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        button.btn {
+            background-color: #1abc9c;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        button.btn:hover {
+            background-color: #16a085;
+        }
+
+        #form-success {
+            display: none;
+            color: #27ae60;
+            font-weight: bold;
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        /* ==========================================
+           5. DYNAMIC TO-DO LIST STYLES (Requirement 4)
+           ========================================== */
+        .todo-input-container {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .todo-input-container input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .todo-input-container button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .todo-input-container button:hover {
+            background-color: #2980b9;
+        }
+
+        .todo-list {
+            list-style: none;
+        }
+
+        .todo-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .todo-item span {
+            font-size: 1rem;
+        }
+
+        .delete-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: background-color 0.2s;
+        }
+
+        .delete-btn:hover {
+            background-color: #c0392b;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================
+           6. RESPONSIVE MEDIA QUERIES (Requirement 3)
+           ========================================== */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .container {
+                grid-template-columns: 1fr; /* Switch to 1 column layout on mobile */
+                margin: 1rem auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. FLEXBOX NAVIGATION -->
+    <nav class="navbar">
+        <div class="logo">DevHub</div>
+        <ul class="nav-links">
+            <li><a href="#contact-section">Contact</a></li>
+            <li><a href="#todo-section">To-Do List</a></li>
+        </ul>
+    </nav>
+
+    <!-- 2. CSS GRID MAIN CONTAINER -->
+    <main class="container">
+        
+        <!-- SECTION A: CONTACT FORM -->
+        <section id="contact-section" class="card">
+            <h2>Contact Us</h2>
+            <form id="contactForm" novalidate>
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" placeholder="Your Name">
+                    <div id="nameError" class="error-message">Name is required.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Your Email">
+                    <div id="emailError" class="error-message">Please enter a valid email address.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" rows="4" placeholder="Your message..."></textarea>
+                    <div id="messageError" class="error-message">Message cannot be empty.</div>
+                </div>
+
+                <button type="submit" class="btn">Send Message</button>
+                <div id="form-success">Thank you! Your message was sent successfully.</div>
+            </form>
+        </section>
+
+        <!-- SECTION B: TO-DO LIST -->
+        <section id="todo-section" class="card">
+            <h2>Dynamic To-Do List</h2>
+            <div class="todo-input-container">
+                <input type="text" id="todoInput" placeholder="Add a new task...">
+                <button id="addTodoBtn">Add</button>
+            </div>
+            <ul id="todoList" class="todo-list">
+                <!-- Dynamic tasks will be appended here -->
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         JAVASCRIPT LOGIC
+         ========================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            /* --------------------------------------
+               TASK 1: FORM VALIDATION
+               -------------------------------------- */
+            const form = document.getElementById('contactForm');
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const messageInput = document.getElementById('message');
+
+            const nameError = document.getElementById('nameError');
+            const emailError = document.getElementById('emailError');
+            const messageError = document.getElementById('messageError');
+            const formSuccess = document.getElementById('form-success');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isValid = true;
+
+                // Validate Name
+                if (nameInput.value.trim() === '') {
+                    nameError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    nameError.style.display = 'none';
+                }
+
+                // Validate Email
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(emailInput.value.trim())) {
+                    emailError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    emailError.style.display = 'none';
+                }
+
+                // Validate Message
+                if (messageInput.value.trim() === '') {
+                    messageError.style.display = 'block';
+                    isValid = false;
+                } else {
+                    messageError.style.display = 'none';
+                }
+
+                // If completely valid
+                if (isValid) {
+                    formSuccess.style.display = 'block';
+                    form.reset();
+                    // Auto-hide success message after 4 seconds
+                    setTimeout(() => {
+                        formSuccess.style.display = 'none';
+                    }, 4000);
+                }
+            });
+
+
+            /* --------------------------------------
+               TASK 2: DYNAMIC TO-DO LIST
+               -------------------------------------- */
+            const todoInput = document.getElementById('todoInput');
+            const addTodoBtn = document.getElementById('addTodoBtn');
+            const todoList = document.getElementById('todoList');
+
+            // Function to add a task
+            const addTask = () => {
+                const taskText = todoInput.value.trim();
+                
+                if (taskText === '') {
+                    alert('Please enter a task!');
+                    return;
+                }
+
+                // Create Task Element Container (li)
+                const li = document.createElement('li');
+                li.className = 'todo-item';
+
+                // Create Span for Task Text
+                const span = document.createElement('span');
+                span.textContent = taskText;
+
+                // Create Delete Button
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'delete-btn';
+                deleteBtn.textContent = 'Delete';
+
+                // Append text and delete button to the list item
+                li.appendChild(span);
+                li.appendChild(deleteBtn);
+
+                // Append the list item to the main list
+                todoList.appendChild(li);
+
+                // Clear input field
+                todoInput.value = '';
+
+                // Handle task deletion
+                deleteBtn.addEventListener('click', () => {
+                    li.remove();
+                });
+            };
+
+            // Event listener for button click
+            addTodoBtn.addEventListener('click', addTask);
+
+            // Event listener for pressing "Enter" key in input field
+            todoInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    addTask();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
